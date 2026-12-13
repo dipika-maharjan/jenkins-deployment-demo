@@ -1,6 +1,7 @@
+
 pipeline {
-    agent{
-	label 'docker-demo'
+    agent {
+        label 'docker-demo'
     }
 
     stages {
@@ -41,10 +42,12 @@ pipeline {
                 echo 'Deploying website...'
 
                 sh '''
-                    cp -r build/. /var/jenkins_home/deploy/
+                    mkdir -p /home/dipika/jenkins-demo-deploy
+                    cp -r build/. /home/dipika/jenkins-demo-deploy/
                     echo "Deployment completed!"
                 '''
             }
         }
     }
 }
+
