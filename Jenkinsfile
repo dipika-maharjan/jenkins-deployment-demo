@@ -37,6 +37,15 @@ pipeline {
             }
         }
 
+        stage('Archive') {
+            steps {
+                echo 'Saving build artifact...'
+
+                archiveArtifacts artifacts: 'build/**',
+                                 fingerprint: true
+            }
+        }
+
         stage('Deploy') {
             steps {
                 echo 'Deploying website...'
